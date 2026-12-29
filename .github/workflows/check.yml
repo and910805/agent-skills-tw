@@ -1,5 +1,16 @@
 name: Check
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: macOS runner (Intel by default, Apple silicon on request)
+        type: choice
+        options:
+          - macos-26-intel
+          - macos-latest
+        default: macos-26-intel
 
 permissions:
   contents: read
@@ -14,7 +25,9 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-latest, version: "3.11" }
-          - { os: macos-latest, version: "3.12" }
+          # Avoid the ARM64 queue that cancelled builds before the first step.
+          - os: ${{ inputs.macos || 'macos-26-intel' }}
+            version: "3.12"
           - { os: windows-latest, version: "3.13" }
     env:
       PYTHONUTF8: "1"
