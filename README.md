@@ -1,4 +1,6 @@
-# Agent Skills TW
+**繁體中文** · [English](README.en.md)
+
+# ![Agent Skills TW](docs/assets/agent-skills-tw.webp "台灣藍鵲與沿著山稜延伸的 Git 分支")
 
 [![測試狀態](https://github.com/and910805/agent-skills-tw/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/and910805/agent-skills-tw/actions/workflows/check.yml)
 [![最新版本](https://img.shields.io/github/v/release/and910805/agent-skills-tw?label=release)](https://github.com/and910805/agent-skills-tw/releases/latest)
