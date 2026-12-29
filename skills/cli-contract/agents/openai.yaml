@@ -1,4 +1,4 @@
 interface:
-  display_name: "CLI 批次驗證"
-  short_description: "用測試清單檢查命令列程式的退出碼、JSON 欄位與錯誤格式"
-  default_prompt: "用 $cli-contract 驗證命令列程式在成功和失敗時的輸出。"
+  display_name: "命令列驗證 · CLI contracts"
+  short_description: "驗證退出碼、輸出欄位與逾時 · Check exits, output fields and timeouts"
+  default_prompt: "$cli-contract 檢查 CLI 的成功與失敗情境。 / Check both successful and failing CLI calls."

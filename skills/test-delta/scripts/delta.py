@@ -8,23 +8,31 @@ import sys
 import xml.etree.ElementTree as ET
 
 BAD = {"failed", "error"}
+CHANGE_ZH = {
+    "new_failure": "新增失敗", "still_failing": "持續失敗", "now_skipped": "改為跳過",
+    "missing": "缺少案例", "fixed": "已修復", "added": "新增案例", "resumed": "恢復執行",
+}
+STATE_ZH = {"passed": "通過", "failed": "失敗", "error": "錯誤", "skipped": "跳過", None: "-"}
 
 
 def tag(element):
     return element.tag.rsplit("}", 1)[-1]
 
 
-def load_cases(path):
+def load_cases(path, *, zh=False):
     with path.open("rb") as stream:
         content = stream.read(32 * 1024 * 1024 + 1)
     if len(content) > 32 * 1024 * 1024:
-        raise ValueError("Report exceeds 32 MiB. Compare smaller reports separately.")
+        raise ValueError("報告超過 32 MiB，請拆成較小的報告分別比較。" if zh else
+                         "Report exceeds 32 MiB. Compare smaller reports separately.")
     text = content.decode("utf-8-sig")
     if "<!DOCTYPE" in text or "<!ENTITY" in text:
-        raise ValueError("Expected plain JUnit XML without DTDs or custom entities.")
+        raise ValueError("請使用不含 DTD 或自訂實體的 JUnit XML。" if zh else
+                         "Expected plain JUnit XML without DTDs or custom entities.")
     root = ET.fromstring(text)
     if tag(root) not in {"testsuites", "testsuite"}:
-        raise ValueError("Expected <testsuite> or <testsuites> root.")
+        raise ValueError("根元素必須是 <testsuite> 或 <testsuites>。" if zh else
+                         "Expected <testsuite> or <testsuites> root.")
     result = {}
     pending = [(root, ())]
     while pending:
@@ -38,10 +46,11 @@ def load_cases(path):
             continue
         name = node.get("name", "")
         if not name.strip():
-            raise ValueError("A testcase has no name.")
+            raise ValueError("有測試案例缺少名稱。" if zh else "A testcase has no name.")
         key = (suite, node.get("classname", ""), name)
         if key in result:
-            raise ValueError("Duplicate suite / class / case name. Separate shards or retries.")
+            raise ValueError("測試套件、類別與案例名稱的組合重複，請分開比較各分片或重試結果。" if zh else
+                             "Duplicate suite / class / case name. Separate shards or retries.")
         kinds = {tag(child) for child in node}
         if "error" in kinds:
             state = "error"
@@ -53,7 +62,8 @@ def load_cases(path):
             state = "passed"
         result[key] = state
     if not result:
-        raise ValueError("No test cases found. Check the reporter and test filters.")
+        raise ValueError("找不到測試案例，請檢查報告產生工具與測試篩選條件。" if zh else
+                         "No test cases found. Check the reporter and test filters.")
     return result
 
 
@@ -95,31 +105,64 @@ def compare(before, after, strict):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("before", type=Path, help="baseline XML report")
-    parser.add_argument("after", type=Path, help="current XML report")
-    parser.add_argument("--strict", action="store_true", help="also block on existing failures")
-    parser.add_argument("--json", action="store_true", help="machine-readable result")
+    # Read the language before argparse handles --help.
+    language = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    option = language.add_argument("--lang", choices=("en", "zh-TW"), default="en")
+    zh = language.parse_known_args()[0].lang == "zh-TW"
+    if zh:
+        sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
+    option.help = "顯示語言（預設為英文）" if zh else "display language (default: en)"
+    parser = argparse.ArgumentParser(parents=[language], add_help=not zh, description=(
+        "比較兩份本機 JUnit XML 報告，省略堆疊追蹤與執行日誌。" if zh else __doc__))
+    if zh:
+        parser.add_argument("-h", "--help", action="help", help="顯示說明後結束")
+    parser.add_argument("before", type=Path, help="基準 XML 報告" if zh else "baseline XML report")
+    parser.add_argument("after", type=Path, help="目前的 XML 報告" if zh else "current XML report")
+    parser.add_argument("--strict", action="store_true",
+                        help="既有案例持續失敗時也判定為未通過" if zh else "also block on existing failures")
+    parser.add_argument("--json", action="store_true",
+                        help="以 JSON 輸出比較結果" if zh else "machine-readable result")
     args = parser.parse_args()
+    zh = zh and not args.json
     reports = []
     for label, path in (("before", args.before), ("after", args.after)):
         try:
-            reports.append(load_cases(path))
+            reports.append(load_cases(path, zh=zh))
         except (ValueError, OSError, ET.ParseError) as exc:
+            if zh:
+                report = "基準報告" if label == "before" else "目前報告"
+                detail = str(exc)
+                if isinstance(exc, OSError):
+                    detail = f"無法讀取檔案：{exc}"
+                elif isinstance(exc, UnicodeDecodeError):
+                    detail = "檔案必須使用 UTF-8 編碼。"
+                elif isinstance(exc, ET.ParseError):
+                    line, column = exc.position
+                    detail = f"XML 格式有誤，請檢查第 {line} 行、第 {column + 1} 欄。"
+                parser.error(f"{report}：{detail}")
             parser.error(f"{label}: {exc}")
     result = compare(*reports, args.strict)
     if args.json:
         print(json.dumps(result, indent=2))
     else:
-        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
-        print(f"Cases: {len(reports[0])} -> {len(reports[1])}")
+        label = "測試案例數：" if zh else "Cases: "
+        print(f"{label}{len(reports[0])} -> {len(reports[1])}")
         for row in result["changes"]:
             ident = [*row["suite"], row["class"], row["case"]]
-            print(f"{row['change']:14} {json.dumps(ident, ensure_ascii=False)}"
-                  f"  {row['before'] or '-'} -> {row['after'] or '-'}")
-        print("Gate: " + (", ".join(result["blocked_by"]) or "pass"))
+            change, before, after = row["change"], row["before"], row["after"]
+            if zh:
+                change, before, after = CHANGE_ZH[change], STATE_ZH[before], STATE_ZH[after]
+            width = 14 - len(change) if zh else 14
+            print(f"{change:<{width}} {json.dumps(ident, ensure_ascii=False)}"
+                  f"  {before or '-'} -> {after or '-'}")
+        if zh:
+            reasons = "、".join(CHANGE_ZH[key] for key in result["blocked_by"])
+            print(f"檢查未通過：{reasons}" if reasons else "檢查結果：通過")
+        else:
+            print("Gate: " + (", ".join(result["blocked_by"]) or "pass"))
     return int(bool(result["blocked_by"]))
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main())

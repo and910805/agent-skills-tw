@@ -1,4 +1,4 @@
 interface:
-  display_name: "技能配對評測"
-  short_description: "按相同任務和次數比較兩版技能，列出通過率、退步案例和成本差異"
-  default_prompt: "用 $eval-matrix 比較這兩版的結果，指出退步的題目和費用變化。"
+  display_name: "配對評測 · Paired evaluation"
+  short_description: "逐題比對通過率、用量與成本 · Compare results, token use and costs"
+  default_prompt: "$eval-matrix 比較兩個版本，列出退步題目及費用變化。 / Find regressions and cost changes between two versions."

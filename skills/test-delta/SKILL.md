@@ -5,20 +5,25 @@ description: >
   Compare JUnit XML reports across two revisions and explain test regressions or missing coverage.
 ---
 
-# 測試差異
+# 測試差異 · Test changes
 
-取得基準與目前兩份同範圍的 JUnit XML，先對齊作業名稱、平台、測試篩選和分片。若只拿到一份，可以說明該次結果，無法判定是哪次引入問題。
+[繁體中文指引](GUIDE.zh-TW.md) · [English guide](GUIDE.en.md)
+
+先對齊平台、篩選條件與分片，分開列出新增失敗、漏跑、跳過、持續失敗與修復。
+
+Match platforms, filters and shards first. Separate new failures, missing cases, skips, persistent failures and fixes.
+
+## 語言選擇 · Language
+
+依使用者指定的語言回覆，未指定時沿用提問語言。中文請讀取 [繁體中文指引](GUIDE.zh-TW.md)，只需載入對應語言的指引。保留原始指令、路徑與 API 識別字。
+
+Follow the user's language preference or match their request. For English, read the [English guide](GUIDE.en.md). Load just the selected guide. Keep commands, paths and API identifiers unchanged.
+
+## 工具 · Tool
+
+[`delta.py`](scripts/delta.py) · Python 3.11+
 
 ```sh
-python "<skill-dir>/scripts/delta.py" before.xml after.xml --json
+python scripts/delta.py --lang zh-TW --help
+python scripts/delta.py --lang en --help
 ```
-
-[delta.py](scripts/delta.py) 依測試套件路徑、類別和案例名稱配對。用[基準範例](examples/before.xml)和[修改後範例](examples/after.xml)可試出一項修復與一項新增。
-
-- 先報 `new_failure`、`missing` 和 `now_skipped`。漏跑時先查改名、測試探索、矩陣及分片設定，確認原因再歸責。
-- 將 `still_failing` 與 `fixed` 分列。從失敗變成跳過不能算修復。預設只擋本次新增的問題，使用 `--strict` 也會擋持續失敗。
-- 結果 0 表示通過所選規則，1 表示有待處理的差異，2 表示輸入無法比較。空報告與同名重複案例都需要查證。
-- 只讀取 UTF-8、每份不超過 32 MiB 的標準 JUnit 報告。以 testcase 直屬的 error、failure、skipped 為準。特殊重試欄位或改過名稱的案例需回查原報表。
-- 輸出不含錯誤本文和系統日誌，名稱可能含參數資料，對外分享前先核對。
-
-回覆附基準版本、目前版本、阻擋原因和最小重跑範圍。若比較條件不同，把限制寫在通過率之前。

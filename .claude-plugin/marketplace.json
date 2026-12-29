@@ -4,14 +4,14 @@
     "name": "and910805"
   },
   "metadata": {
-    "version": "2.0.0",
-    "description": "Agent Skills TW · 八個繁中技能，從規劃專案測試到驗證修正與撰寫 PR。"
+    "version": "2.1.0",
+    "description": "Eight developer skills in English and Traditional Chinese · 八個中英雙語開發技能"
   },
   "plugins": [
     {
       "name": "repo-preflight",
-      "description": "找出多套件專案各目錄的測試與檢查指令，列出依據和鎖檔衝突",
-      "version": "2.0.0",
+      "description": "找出各套件的檢查指令與依據 · Discover project checks and their sources",
+      "version": "2.1.0",
       "source": "./",
       "skills": [
         "./skills/repo-preflight"
@@ -28,8 +28,8 @@
     },
     {
       "name": "cli-contract",
-      "description": "用測試清單檢查命令列程式的退出碼、JSON 欄位與錯誤格式",
-      "version": "2.0.0",
+      "description": "驗證退出碼、輸出欄位與逾時 · Check exits, output fields and timeouts",
+      "version": "2.1.0",
       "source": "./",
       "skills": [
         "./skills/cli-contract"
@@ -46,8 +46,8 @@
     },
     {
       "name": "test-delta",
-      "description": "配對兩份 JUnit 報告，找出新增失敗、漏跑、跳過和修復的測試",
-      "version": "2.0.0",
+      "description": "比對兩次 JUnit 的修復與漏跑 · Spot fixes and missing tests in JUnit XML",
+      "version": "2.1.0",
       "source": "./",
       "skills": [
         "./skills/test-delta"
@@ -64,8 +64,8 @@
     },
     {
       "name": "pr-brief",
-      "description": "辨別分支、暫存與未提交修改，用 Git 差異和驗證紀錄撰寫 PR",
-      "version": "2.0.0",
+      "description": "依 Git 差異與測試證據撰寫 PR · Draft PRs from Git changes and test results",
+      "version": "2.1.0",
       "source": "./",
       "skills": [
         "./skills/pr-brief"
@@ -82,8 +82,8 @@
     },
     {
       "name": "eval-matrix",
-      "description": "按相同任務和次數比較兩版技能，列出通過率、退步案例和成本差異",
-      "version": "2.0.0",
+      "description": "逐題比對通過率、用量與成本 · Compare results, token use and costs",
+      "version": "2.1.0",
       "source": "./",
       "skills": [
         "./skills/eval-matrix"
@@ -100,8 +100,8 @@
     },
     {
       "name": "cargo-plan",
-      "description": "從修改的檔案反查相依的 Rust 套件，依影響順序規劃測試",
-      "version": "2.0.0",
+      "description": "依本機相依關係規劃測試 · Plan crate checks from path dependencies",
+      "version": "2.1.0",
       "source": "./",
       "skills": [
         "./skills/cargo-plan"
@@ -118,8 +118,8 @@
     },
     {
       "name": "rust-regression",
-      "description": "在兩份獨立暫存副本執行相同 Rust 測試，確認舊問題是否已修復",
-      "version": "2.0.0",
+      "description": "重播同一測試，確認錯誤與修正 · Replay a bug before and after a fix",
+      "version": "2.1.0",
       "source": "./",
       "skills": [
         "./skills/rust-regression"
@@ -136,8 +136,8 @@
     },
     {
       "name": "rust-test-map",
-      "description": "依照 Rust 需求設計邊界、狀態序列和並行測試，說明驗證範圍",
-      "version": "2.0.0",
+      "description": "設計邊界、狀態與並行案例 · Design boundary, state and concurrency tests",
+      "version": "2.1.0",
       "source": "./",
       "skills": [
         "./skills/rust-test-map"

@@ -1,0 +1,13 @@
+{
+  "plan_sha256": "b322861bd6fcd4b42477eef5d94f5b11caeac646a8dfa361a1c657e16b51f432",
+  "runs": [
+    {"task": "dedup", "trial": 1, "version": "copy-v1", "passed": true, "tokens": 100, "cost_usd_micros": 130},
+    {"task": "dedup", "trial": 1, "version": "copy-v2", "passed": true, "tokens": 85, "cost_usd_micros": 110},
+    {"task": "empty", "trial": 1, "version": "copy-v2", "passed": true, "tokens": 120, "cost_usd_micros": 180},
+    {"task": "empty", "trial": 1, "version": "copy-v1", "passed": false, "tokens": 110, "cost_usd_micros": 160},
+    {"task": "dedup", "trial": 2, "version": "copy-v2", "passed": true, "tokens": 85, "cost_usd_micros": 110},
+    {"task": "dedup", "trial": 2, "version": "copy-v1", "passed": true, "tokens": 100, "cost_usd_micros": 130},
+    {"task": "empty", "trial": 2, "version": "copy-v1", "passed": false, "tokens": 110, "cost_usd_micros": 160},
+    {"task": "empty", "trial": 2, "version": "copy-v2", "passed": false, "tokens": 110, "cost_usd_micros": 160}
+  ]
+}

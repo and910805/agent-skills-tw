@@ -1,6 +1,16 @@
 **繁體中文** · [English](UPGRADE.en.md) · [回到首頁](README.md)
 
-# 從 1.x 升級
+# 升級指南
+
+## 從 2.0 升級至 2.1
+
+八個技能的名稱與安裝方式不變。先備份自訂內容，再用原本的方式更新整個技能資料夾。確認 `SKILL.md` 旁有 `GUIDE.zh-TW.md` 和 `GUIDE.en.md`，助理就能依提問語言選用完整指引。只需安裝一份。
+
+- 七個 Python 工具保留原本的預設輸出與退出碼。查看繁中說明可用 `python scripts/delta.py --lang zh-TW --help`，請在 `test-delta` 目錄執行。
+- `eval-matrix` 的語言選項要放在子命令前。英文範例在 [examples/en](skills/eval-matrix/examples/en/plan.json)，請使用同一語言的計畫與紀錄檔，兩份計畫的摘要不同。
+- `replay.py` 維持預設 JSON 格式。加上 `--text --lang zh-TW` 即可取得繁中報告。
+
+## 從 1.x 升級
 
 2.0 沿用 `and910805/agent-skills-tw` 的安裝位置，重新設計了五個技能和它們的工具介面。先用小型範例核對行為，再替換既有 CI 指令。保留你自行修改的技能檔案，避免在安裝時覆蓋。
 

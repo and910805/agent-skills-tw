@@ -1,0 +1,9 @@
+{
+  "baseline": "copy-v1",
+  "candidate": "copy-v2",
+  "trials": 2,
+  "tasks": {
+    "dedup": "Remove duplicates from 'chestnut, banana, chestnut' in first-seen order. Return exactly 'chestnut, banana' without quotes.",
+    "empty": "Return an empty list as a JSON array. Accept only the value []."
+  }
+}

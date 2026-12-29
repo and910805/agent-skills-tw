@@ -1,4 +1,4 @@
 interface:
-  display_name: "PR 變更摘要"
-  short_description: "辨別分支、暫存與未提交修改，用 Git 差異和驗證紀錄撰寫 PR"
-  default_prompt: "用 $pr-brief 比較目前分支和 main，整理成可審查的繁中 PR 草稿。"
+  display_name: "PR 摘要 · PR brief"
+  short_description: "依 Git 差異與測試證據撰寫 PR · Draft PRs from Git changes and test results"
+  default_prompt: "$pr-brief 比較目前分支和 main，撰寫 PR 草稿。 / Draft a PR comparing this branch to main."

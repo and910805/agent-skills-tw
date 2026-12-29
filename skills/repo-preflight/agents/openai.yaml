@@ -1,4 +1,4 @@
 interface:
-  display_name: "專案健檢"
-  short_description: "找出多套件專案各目錄的測試與檢查指令，列出依據和鎖檔衝突"
-  default_prompt: "用 $repo-preflight 檢查這個專案和子套件，先列出建議執行的指令與理由。"
+  display_name: "專案健檢 · Project preflight"
+  short_description: "找出各套件的檢查指令與依據 · Discover project checks and their sources"
+  default_prompt: "$repo-preflight 先列出專案的測試指令，不要執行。 / List the project's test commands without running them."

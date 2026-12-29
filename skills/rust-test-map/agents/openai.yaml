@@ -1,4 +1,4 @@
 interface:
-  display_name: "Rust 測試設計"
-  short_description: "依照 Rust 需求設計邊界、狀態序列和並行測試，說明驗證範圍"
-  default_prompt: "用 $rust-test-map 把這段 Rust 程式的行為拆成可執行的測試案例。"
+  display_name: "Rust 測試設計 · Rust test design"
+  short_description: "設計邊界、狀態與並行案例 · Design boundary, state and concurrency tests"
+  default_prompt: "$rust-test-map 替這個 Rust API 設計並行和邊界測試。 / Design concurrency and boundary tests for this Rust API."

@@ -1,4 +1,4 @@
 interface:
-  display_name: "Cargo 影響範圍"
-  short_description: "從修改的檔案反查相依的 Rust 套件，依影響順序規劃測試"
-  default_prompt: "用 $cargo-plan 從我修改的檔案找出受影響的 crate 和測試順序。"
+  display_name: "Cargo 影響範圍 · Cargo impact"
+  short_description: "依本機相依關係規劃測試 · Plan crate checks from path dependencies"
+  default_prompt: "$cargo-plan 找出受影響的套件及測試順序。 / Identify affected crates and the order to test them."

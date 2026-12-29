@@ -1,3 +1,4 @@
+//! 額度必須全數核發或全數拒絕。申請零額度無效。
 //! An allocation is all-or-nothing. A zero-size request is invalid.
 use std::sync::atomic::{AtomicUsize, Ordering};
 
@@ -50,6 +51,7 @@ mod tests {
 
     #[test]
     fn every_prefix_agrees_with_a_small_ledger() {
+        // 列舉四次申請的所有組合，每次申請 0 到 4 個單位。
         // Enumerate all four-step histories with requests in 0..=4.
         for capacity in 0..=5 {
             for history in 0..5usize.pow(4) {

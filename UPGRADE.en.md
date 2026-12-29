@@ -1,6 +1,16 @@
 [繁體中文](UPGRADE.md) · **English** · [Back to the README](README.en.md)
 
-# Upgrading from 1.x
+# Upgrade guide
+
+## From 2.0 to 2.1
+
+All eight skills keep their names and installation paths. Back up local edits, then update each whole skill folder using your original installation method. Check that `SKILL.md` sits alongside `GUIDE.en.md` and `GUIDE.zh-TW.md`. The assistant selects a guide based on your request. One installation covers both languages.
+
+- All seven Python tools keep their previous default output formats and exit codes. For English help, run `python scripts/delta.py --lang en --help` from the `test-delta` directory.
+- For `eval-matrix`, put the language option before the subcommand. The English fixtures live in [examples/en](skills/eval-matrix/examples/en/plan.json). Use a plan and records from the same language because each plan has a distinct digest.
+- `replay.py` still prints JSON by default. Add `--text --lang en` for an English report.
+
+## From 1.x
 
 The installation source is still `and910805/agent-skills-tw`. Five skills have new names and command-line interfaces in 2.0. Save any local customizations before installing, then try the bundled examples before changing your CI jobs.
 

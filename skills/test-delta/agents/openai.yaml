@@ -1,4 +1,4 @@
 interface:
-  display_name: "測試報告差異"
-  short_description: "配對兩份 JUnit 報告，找出新增失敗、漏跑、跳過和修復的測試"
-  default_prompt: "用 $test-delta 比較前後兩份測試報告，哪些問題是這一版才出現的？"
+  display_name: "測試差異 · Test changes"
+  short_description: "比對兩次 JUnit 的修復與漏跑 · Spot fixes and missing tests in JUnit XML"
+  default_prompt: "$test-delta 比對兩份 JUnit 報告，找出漏跑的案例。 / Find missing cases in two JUnit reports."

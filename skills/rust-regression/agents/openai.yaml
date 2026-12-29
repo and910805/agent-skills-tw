@@ -1,4 +1,4 @@
 interface:
-  display_name: "Rust 回歸重播"
-  short_description: "在兩份獨立暫存副本執行相同 Rust 測試，確認舊問題是否已修復"
-  default_prompt: "用 $rust-regression 以同一個整合測試比較修正前後兩份專案。"
+  display_name: "Rust 回歸驗證 · Rust replay"
+  short_description: "重播同一測試，確認錯誤與修正 · Replay a bug before and after a fix"
+  default_prompt: "$rust-regression 在修正前後的副本重播相同整合測試。 / Replay the same integration test before and after the fix."
