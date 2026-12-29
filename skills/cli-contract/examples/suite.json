@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "argv": ["{python}", "-c", "import json, sys; print(json.dumps({'count': len(sys.stdin.read())}))"],
+      "format": "json",
+      "keys": ["count"],
+      "stderr": "empty"
+    },
+    {
+      "argv": ["{python}", "-c", "import json; [print(json.dumps({'id': i, 'ok': True})) for i in range(2)]"],
+      "format": "ndjson",
+      "keys": ["id", "ok"],
+      "stderr": "empty",
+      "timeout": 5,
+      "max_bytes": 4096
+    },
+    {
+      "argv": ["{python}", "-c", "import json, sys; print(json.dumps({'error': 'missing argument'}), file=sys.stderr); sys.exit(2)"],
+      "exit_code": 2,
+      "format": "empty",
+      "error_key": "error"
+    }
+  ]
+}

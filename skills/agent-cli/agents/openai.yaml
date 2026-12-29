@@ -1,4 +1,0 @@
-interface:
-  display_name: "命令列檢測"
-  short_description: "以無終端環境實測 CLI，找出互動提示、逾時與 JSON 格式問題"
-  default_prompt: "用 $agent-cli 檢查這個 CLI 在沒有終端時的行為，先測讀取指令。"

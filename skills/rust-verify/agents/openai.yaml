@@ -1,4 +1,0 @@
-interface:
-  display_name: "Rust 性質驗證"
-  short_description: "依 Rust 程式的輸入、記憶體或並行風險選擇驗證工具與反例"
-  default_prompt: "用 $rust-verify 為這個 Rust 解析器設計往返測試並說明涵蓋範圍。"

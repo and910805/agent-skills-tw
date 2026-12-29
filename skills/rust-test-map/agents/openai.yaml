@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust 測試設計"
+  short_description: "依照 Rust 需求設計邊界、狀態序列和並行測試，說明驗證範圍"
+  default_prompt: "用 $rust-test-map 把這段 Rust 程式的行為拆成可執行的測試案例。"

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""List candidate checks at one project root without running project code (Python 3.11+)."""
+"""Plan checks for one project or a multi-package tree without executing project code."""
 import argparse
 import ast
+from collections import deque
 import json
 import re
+import stat
+import sys
 import tomllib
 from pathlib import Path
 
@@ -12,6 +15,17 @@ LOCKS = {
     "pnpm-lock.yaml": "pnpm", "yarn.lock": "yarn", "bun.lock": "bun", "bun.lockb": "bun",
 }
 NODE_CHECKS = ("lint", "format:check", "typecheck", "type-check", "test:unit", "test", "check")
+MARKERS = ("package.json", "Cargo.toml", "go.mod", "pyproject.toml", "pytest.ini",
+           "pytest.toml", ".pytest.ini", ".pytest.toml", "ruff.toml", ".ruff.toml", "mypy.ini", ".mypy.ini")
+SKIP = {"node_modules", "dist", "build", "coverage", "out", "target", "venv", "vendor", "__pycache__"}
+
+
+def plain_directory(path):
+    # On Windows a junction may look like a normal directory to is_symlink().
+    info = path.lstat()
+    return stat.S_ISDIR(info.st_mode) and not (
+        getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+    )
 
 
 def test_frameworks(path):
@@ -29,7 +43,7 @@ def test_frameworks(path):
     return modules & {"unittest", "pytest"}
 
 
-def plan(root):
+def plan(root, inherited=()):
     checks, warnings = [], []
 
     def exists(name):
@@ -55,6 +69,9 @@ def plan(root):
         if package is not None:
             managers = {manager for name, manager in LOCKS.items() if exists(name)}
             declared = str(package.get("packageManager", "")).split("@", 1)[0]
+            if not managers and not declared and inherited:
+                managers = set(inherited)
+                warnings.append("Using an ancestor lockfile. Confirm workspace membership.")
             if declared and declared not in LOCKS.values():
                 warnings.append("Unknown packageManager in package.json. Check the CI configuration.")
                 runner = None
@@ -98,7 +115,7 @@ def plan(root):
             add(command, config or f"pyproject.toml [tool.{tool}]")
     if not any(c["command"] == "python -m pytest" for c in checks):
         tests = root / "tests"
-        if not tests.is_symlink() and tests.is_dir():
+        if tests.is_dir() and plain_directory(tests):
             samples = [p for p in sorted(tests.glob("test*.py")) if exists(p.relative_to(root))]
             frameworks = set()
             for sample in samples[:20]:
@@ -130,22 +147,68 @@ def plan(root):
     return {"checks": checks, "warnings": warnings}
 
 
+def workspace(root, depth):
+    """Breadth-first search with a directory budget and explicit coverage warnings."""
+    queue = deque([(root, 0, set())])
+    projects, warnings = [], []
+    seen = 1
+    limited = False
+    while queue:
+        folder, level, locks = queue.popleft()
+        relative = folder.relative_to(root).as_posix()
+        try:
+            children = sorted(folder.iterdir(), key=lambda path: path.name)
+            files = {p.name for p in children if p.name in (*MARKERS, *LOCKS)
+                     and not p.is_symlink() and p.is_file()}
+            tests = folder / "tests"
+            if files.intersection(MARKERS) or (tests.is_dir() and plain_directory(tests)
+                                               and any(tests.glob("test*.py"))):
+                projects.append({"directory": relative, **plan(folder, locks)})
+            if level >= depth:
+                continue
+            locks = {LOCKS[name] for name in files if name in LOCKS} or locks
+            for child in children:
+                if child.name.startswith(".") or child.name in SKIP or not plain_directory(child):
+                    continue
+                if seen >= 500:
+                    limited = True
+                    break
+                seen += 1
+                queue.append((child, level + 1, locks))
+        except OSError:
+            warnings.append(f"Could not finish reading {relative}.")
+    if limited:
+        warnings.append("Stopped discovery at 500 directories. Inspect subprojects separately.")
+    if not projects:
+        warnings.append("No supported project markers found at this depth.")
+    return {"projects": projects, "depth": depth, "directories_seen": seen, "warnings": warnings}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, nargs="?", default=Path.cwd(), help="one project directory")
     parser.add_argument("--json", action="store_true", help="print a machine-readable plan")
+    parser.add_argument("--depth", type=int, choices=range(1, 6),
+                        help="discover projects up to 1–5 levels down, at most 500 directories")
     args = parser.parse_args()
     if not args.root.is_dir():
         parser.error("root must be a directory")
-    result = plan(args.root)
+    result = workspace(args.root, args.depth) if args.depth else plan(args.root)
     if args.json:
         print(json.dumps(result, indent=2))
     else:
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
         print("Suggested checks (nothing executed)")
-        for check in result["checks"]:
-            print(f"  {check['command']}  [{check['source']}]")
-        for warning in result["warnings"]:
-            print(f"  ! {warning}")
+        for project in result.get("projects", [result]):
+            if args.depth:
+                print(json.dumps(project["directory"], ensure_ascii=False))
+            for check in project["checks"]:
+                print(f"  {check['command']}  [{check['source']}]")
+            for warning in project["warnings"]:
+                print(f"  ! {warning}")
+        if args.depth:
+            for warning in result["warnings"]:
+                print(f"  ! {warning}")
 
 
 if __name__ == "__main__":

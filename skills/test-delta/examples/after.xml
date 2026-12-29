@@ -1,0 +1,6 @@
+<testsuite name="Cart" tests="4">
+  <testcase classname="Price" name="rounds_total" />
+  <testcase classname="Price" name="empty_cart" />
+  <testcase classname="Stock" name="last_item" />
+  <testcase classname="Stock" name="back_order" />
+</testsuite>

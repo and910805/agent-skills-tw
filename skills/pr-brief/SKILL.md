@@ -22,6 +22,18 @@ description: >
 
 若找不到共同祖先或缺少參照，說明限制。比較前不需切換分支。整個 PR 的草稿要排除未提交的變更，即使它們看起來與 PR 有關。
 
+## 先產出範圍清單
+
+用 [brief.py](scripts/brief.py) 產生本機清單。以下三種模式擇一。從子目錄執行時也會涵蓋整個儲存庫。
+
+```sh
+python "<skill-dir>/scripts/brief.py" --repo . --base main --json
+python "<skill-dir>/scripts/brief.py" --repo . --staged
+python "<skill-dir>/scripts/brief.py" --repo . --working
+```
+
+分支模式會記下共同祖先與 HEAD 的 SHA。文字版預設最多列出 40 個路徑，JSON 版包含所有路徑與改名紀錄。工作目錄模式以 `?` 標示未追蹤檔。這是依路徑初分的清單，沒有檔案內容或測試結論。若出現歧義、尚未解決的合併衝突或沒有差異，先回報現況。
+
 ## 找出審查者需要的資訊
 
 - 先看相同比較範圍的 `--stat` 與 `--name-status`，再分組讀取相關程式、設定及測試。用實際改動確認提交訊息裡的主張。

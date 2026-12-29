@@ -1,0 +1,5 @@
+<testsuite name="Cart" tests="3" failures="1">
+  <testcase classname="Price" name="rounds_total"><failure message="example" /></testcase>
+  <testcase classname="Price" name="empty_cart" />
+  <testcase classname="Stock" name="last_item" />
+</testsuite>

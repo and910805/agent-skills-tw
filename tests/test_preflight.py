@@ -89,3 +89,22 @@ class PreflightTests(unittest.TestCase):
                                 text=True, capture_output=True, timeout=15)
         self.assertEqual(result.returncode, 2)
         self.assertFalse(result.stdout)
+
+    def test_monorepo_inherits_lock_and_honors_depth_and_exclusions(self):
+        self.plan({"pnpm-lock.yaml": "", "apps/web/package.json": '{"scripts":{"test":"vitest"}}',
+                   "apps/api/go.mod": "module example.org/api", "target/go.mod": "generated",
+                   "node_modules/lib/package.json": "{}", "apps/api/example/go.mod": "deeper"})
+        result = subprocess.run([sys.executable, PREFLIGHT, self.root, "--depth", "2", "--json"],
+                                capture_output=True, check=True, timeout=15)
+        projects = json.loads(result.stdout)["projects"]
+        self.assertEqual([p["directory"] for p in projects], ["apps/api", "apps/web"])
+        self.assertEqual(projects[1]["checks"][0]["command"], "pnpm run test")
+        self.assertTrue(projects[1]["warnings"])
+
+    def test_local_lock_overrides_parent(self):
+        self.plan({"yarn.lock": "", "pkg/package-lock.json": "{}",
+                   "pkg/package.json": '{"scripts":{"typecheck":"tsc"}}'})
+        result = subprocess.run([sys.executable, PREFLIGHT, self.root, "--depth", "1", "--json"],
+                                capture_output=True, check=True, timeout=15)
+        projects = json.loads(result.stdout)["projects"]
+        self.assertEqual(projects[0]["checks"][0]["command"], "npm run typecheck")

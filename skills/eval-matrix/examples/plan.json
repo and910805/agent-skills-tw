@@ -1,0 +1,9 @@
+{
+  "baseline": "copy-v1",
+  "candidate": "copy-v2",
+  "trials": 2,
+  "tasks": {
+    "dedup": "把「栗子、香蕉、栗子」去重並保持順序。只接受「栗子、香蕉」。",
+    "empty": "把空清單轉成 JSON 陣列。只接受 []。"
+  }
+}

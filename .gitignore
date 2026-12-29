@@ -1,12 +1,13 @@
+# Local development environments
+.venv/
 __pycache__/
 *.py[cod]
-.venv/
 .pytest_cache/
 .DS_Store
-.superpowers/
-docs/superpowers/
 .env
 .env.*
 !.env.example
-/build/
+# Local builds and generated reports
+/target/
 /dist/
+/reports/
