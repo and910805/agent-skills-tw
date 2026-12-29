@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust 開發與建置"
+  short_description: "從所有權和借用排查 Rust 錯誤，縮小 Cargo 建置與測試範圍"
+  default_prompt: "用 $rust-dev 找出這個套件的編譯錯誤，先做範圍最小的檢查。"

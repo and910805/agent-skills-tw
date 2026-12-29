@@ -1,0 +1,4 @@
+interface:
+  display_name: "技能評測"
+  short_description: "比較完整、精簡與未安裝技能的結果，評估品質、成本與差異"
+  default_prompt: "用 $skill-eval 幫這份技能設計比較實驗，先用離線案例檢查評分規則。"

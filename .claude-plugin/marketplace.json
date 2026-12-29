@@ -1,0 +1,120 @@
+{
+  "name": "agent-skills-tw",
+  "owner": {
+    "name": "and910805"
+  },
+  "metadata": {
+    "description": "繁體中文開發技能包，支援專案健檢、CLI、PR、技能評測與 Rust 開發。",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "repo-preflight",
+      "description": "從專案設定找出測試與檢查指令，先列出依據再決定執行範圍",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/repo-preflight"
+      ],
+      "license": "MIT",
+      "keywords": [
+        "testing",
+        "preflight",
+        "monorepo"
+      ]
+    },
+    {
+      "name": "agent-cli",
+      "description": "以無終端環境實測 CLI，找出互動提示、逾時與 JSON 格式問題",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/agent-cli"
+      ],
+      "license": "MIT",
+      "keywords": [
+        "cli",
+        "agents",
+        "json",
+        "ndjson"
+      ]
+    },
+    {
+      "name": "pr-brief",
+      "description": "從分支差異整理審查重點，分清已驗證結果和仍待確認的項目",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/pr-brief"
+      ],
+      "license": "MIT",
+      "keywords": [
+        "git",
+        "pull-request",
+        "review"
+      ]
+    },
+    {
+      "name": "skill-eval",
+      "description": "比較完整、精簡與未安裝技能的結果，評估品質、成本與差異",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/skill-eval"
+      ],
+      "license": "MIT",
+      "keywords": [
+        "skills",
+        "evaluation",
+        "testing"
+      ]
+    },
+    {
+      "name": "rust-dev",
+      "description": "從所有權和借用排查 Rust 錯誤，縮小 Cargo 建置與測試範圍",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/rust-dev"
+      ],
+      "license": "MIT",
+      "keywords": [
+        "rust",
+        "cargo",
+        "performance"
+      ]
+    },
+    {
+      "name": "rust-guardrails",
+      "description": "把 Rust 專案的重複錯誤轉成型別或 Clippy 規則，並驗證能否攔下舊案例",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/rust-guardrails"
+      ],
+      "license": "MIT",
+      "keywords": [
+        "rust",
+        "clippy",
+        "regression"
+      ]
+    },
+    {
+      "name": "rust-verify",
+      "description": "依 Rust 程式的輸入、記憶體或並行風險選擇驗證工具與反例",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/rust-verify"
+      ],
+      "license": "MIT",
+      "keywords": [
+        "rust",
+        "proptest",
+        "miri",
+        "loom",
+        "kani"
+      ]
+    }
+  ]
+}

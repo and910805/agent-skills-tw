@@ -1,0 +1,4 @@
+interface:
+  display_name: "專案健檢"
+  short_description: "從專案設定找出測試與檢查指令，先列出依據再決定執行範圍"
+  default_prompt: "用 $repo-preflight 幫我找出這個專案怎麼跑測試，先列出計畫。"
